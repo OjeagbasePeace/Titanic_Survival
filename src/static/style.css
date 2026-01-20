@@ -1,0 +1,221 @@
+:root {
+    --primary-blue: #0A66C2;
+    /* LinkedIn-like professional blue */
+    --primary-hover: #004182;
+    --light-blue-bg: #F3F6F8;
+    --white: #ffffff;
+    --text-dark: #191919;
+    --text-light: #666666;
+    --border-color: #E0E0E0;
+    --success-green: #057642;
+    --danger-red: #D93025;
+    --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+    /* Softer, more modern shadow */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--light-blue-bg);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    /* Prevent edge touching on small screens */
+}
+
+.container {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 16px;
+    /* Larger radius */
+    box-shadow: var(--shadow-soft);
+    width: 100%;
+    max-width: 800px;
+    /* Significantly wider */
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    /* Very subtle border */
+}
+
+h1 {
+    text-align: center;
+    color: var(--text-dark);
+    margin-bottom: 2.5rem;
+    font-weight: 700;
+    /* Bolder header */
+    font-size: 2rem;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-blue);
+    border-radius: 2px;
+}
+
+/* Form Grid */
+#predictionForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Two columns */
+    gap: 20px;
+    /* Space between columns */
+}
+
+.form-group {
+    margin-bottom: 0.5rem;
+    /* Reduced because gab handles spacing */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Span full width for specific elements if desired, or keep uniform. 
+   Let's make the button full width explicitly. */
+button[type="submit"] {
+    grid-column: 1 / -1;
+    /* Span all columns */
+    margin-top: 1rem;
+}
+
+label {
+    margin-bottom: 0.6rem;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+select,
+input {
+    width: 100%;
+    padding: 0.9rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    /* Slightly more rounded */
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    background-color: #FAFAFA;
+}
+
+select:hover,
+input:hover {
+    background-color: #fff;
+    border-color: #bbbbbb;
+}
+
+select:focus,
+input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 4px rgba(10, 102, 194, 0.15);
+    /* Nice focus ring */
+    background-color: var(--white);
+}
+
+button {
+    padding: 1rem;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 30px;
+    /* Pill shape for button */
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(10, 102, 194, 0.2);
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(10, 102, 194, 0.3);
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(10, 102, 194, 0.2);
+}
+
+#result {
+    margin-top: 2.5rem;
+    padding: 2rem;
+    border-radius: 12px;
+    background-color: #f0f7ff;
+    /* Very slight blue tint */
+    text-align: center;
+    border: 1px solid #dcebfb;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.5s forwards;
+    display: none;
+    /* Initially hidden, script removes this or 'hidden' class */
+}
+
+/* When the class 'hidden' is removed, we want it to display. 
+   Ah, the existing script uses classList.remove('hidden'). 
+   So we need to ensure 'display: block' overrides the default.
+*/
+#result:not(.hidden) {
+    display: block;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+#predictionText {
+    font-size: 1.8rem;
+    margin: 1rem 0;
+    font-weight: 800;
+}
+
+.survived {
+    color: var(--success-green);
+}
+
+.perished {
+    color: var(--danger-red);
+}
+
+#probabilityText {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    font-weight: 500;
+    background: white;
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Reponsive */
+@media (max-width: 600px) {
+    #predictionForm {
+        grid-template-columns: 1fr;
+        /* Stack on mobile */
+    }
+
+    .container {
+        padding: 1.5rem;
+    }
+}
